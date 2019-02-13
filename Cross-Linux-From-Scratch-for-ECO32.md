@@ -59,6 +59,11 @@ The ports of these packages are not present in any upstream version. Using the s
 
 # Build the cross toolchain
 
+In this step we will build the toolchain that produces code for the ECO32.
+The toolchain build in this step will be used to build the kernel, bootloader and the tools present on the targetfs.
+
+Perform all this steps with extra caution. Doing something wrong here will result in various problems later on!
+
 ### 1 Extract and install the Linux headers
 
 Create a folder named 01-linux-headers under ${CLFS}/build and enter it:
@@ -309,4 +314,6 @@ make AS_FOR_TARGET="eco32-unknown-linux-gnu-as" LD_FOR_TARGET="eco32-unknown-lin
 make install
 ```
 
-# Build the Linux Kernel
+# Build the Barebox Bootloader
+
+In this step we will build the Barebox as the bootloader that will be used to boot the kernel.
