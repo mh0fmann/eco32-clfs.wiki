@@ -302,3 +302,9 @@ Configure GCC stage 2 to meet the required configuration:
 ```
 eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/tools --with-native-system-header-dir=/tools/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
 ```
+
+Build and install GCC stage 2:
+```
+make AS_FOR_TARGET="eco32-unknown-linux-gnu-as" LD_FOR_TARGET="eco32-unknown-linux-gnu-ld"
+make install
+```
