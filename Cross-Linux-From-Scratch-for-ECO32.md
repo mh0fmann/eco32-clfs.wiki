@@ -258,5 +258,11 @@ git clone https://github.com/mh0fmann/eco32-musl.git ./
 
 Configure musl-libc to meet the required configuration:
 ```
-./configure CROSS_COMPILE=${CLFS}/cross-tools/ --prefix=${CLFS}/tools --target=eco32 --disable-shared
+./configure CROSS_COMPILE=${CLFS}/cross-tools/bin/eco32-unknown-linux-gnu- --prefix=${CLFS}/tools --target=eco32 --disable-shared
+```
+
+Build and install musl-libc
+```
+make
+make install
 ```
