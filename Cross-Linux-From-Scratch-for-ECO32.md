@@ -21,7 +21,7 @@ mkdir -p ${CLFS}/{eco32,cross-tools,tools,packages,build}
 ```
 
 ### 2. Build the ECO32 Project
-First we need to download or clone the ECO32 Project from github. It contains a variety of tools you need in order to build the disk image and the simulator to run everything.
+First we need to download or clone the ECO32 project from github. It contains a variety of tools we need in order to build the disk image and the simulator to run everything.
 
 Navigate to the newly created eco32 folder inside our clfs directory:
 ```
