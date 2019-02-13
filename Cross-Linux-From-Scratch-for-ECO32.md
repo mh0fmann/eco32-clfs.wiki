@@ -1,7 +1,7 @@
 # Preparations
 Before you start building your custom linux distribution for the ECO32 you need do download and build a various number of packages and tools so make sure you follow this guide step by step and don't skip any!
 
-### 1. Create the folder structure and initial shell variable
+### 1. Create the folder structure and base shell variable
 
 Create a folder somewhere on your drive where you have enough space to gather and build everything:
 ```
