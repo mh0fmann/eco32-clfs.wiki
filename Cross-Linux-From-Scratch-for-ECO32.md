@@ -237,3 +237,8 @@ Build and install GCC stage 1
 make all-gcc all-target-libgcc
 make install-gcc install-target-libgcc
 ```
+
+Delete the dummy limits.h
+```
+rm -f ${CLFS}/tools/include/limits.h
+```
