@@ -243,7 +243,7 @@ Delete the dummy limits.h
 rm -f ${CLFS}/tools/include/limits.h
 ```
 
-### 08 Build and install musl-libc
+### 8 Build and install musl-libc
 
 Create a folder name 08-musl under ${CLFS}/build and enter it:
 ```
