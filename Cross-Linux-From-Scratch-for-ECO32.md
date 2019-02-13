@@ -271,3 +271,34 @@ Create debug version libc since GCC stage 2 needs it:
 ```
 ln -s ${CLFS}/tools/lib/libc.a ${CLFS}/tools/lib/libg.a
 ```
+
+### 9 Build and install GCC stage 2
+
+Create a folder name 09-gcc-2 under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/09-gcc-2
+cd ${CLFS}/build/09-gcc-2
+```
+
+Clone the ECO32 GCC port from github:
+```
+git clone https://github.com/mh0fmann/eco32-gcc
+```
+
+**NOTE:** Do not clone the project directly into the created folder because GCC recommends building GCC outside of the source directory.
+
+First we need to make some changes on the GCC sources to make the build process work:
+```
+export SSPF=eco32-gcc/gcc/config/linux.h
+echo -en '\n' >>${SSPF}
+echo -en '#undef STANDARD_STARTFILE_PREFIX_1\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/tools/lib/"\n' >>${SSPF}
+echo -en '\n' >>${SSPF}
+echo -en '#undef STANDARD_STARTFILE_PREFIX_2\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
+```
+
+Configure GCC stage 2 to meet the required configuration:
+```
+eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/tools --with-native-system-header-dir=/tools/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+```
