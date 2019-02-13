@@ -39,3 +39,20 @@ make -j 1
 ```
 
 **NOTE:** It is absolutely necessary to build the project with not more than one thread or the build may fail due to dependencies while building the project. Issuing make with arguments -j 1 solves this issue.
+
+
+### 3. Download various packages
+Now we will download the rest of the packages we will need for the build.
+The packages we need during the build are the following:
+* GMP 6.1.2
+* ISL 0.15
+* MPC 1.0.3
+* MPFR 3.1.3
+* Busybox 1.28.2
+
+Download all these packages to ${CLFS}/packages.
+
+The Kernel, GCC, Binutils and musl-libc are not included here because we will obtain these directly from git.
+The ports of these packages are not present in any upstream version. Using the source from git will give use the opportunity to build the latest ports and prevents complex patching of existing sources.
+
+**NOTE:** Make sure to download the correct versions because these are confirmed to work. If you chose any other versions than the ones above it is at your own risk that something may not work!
