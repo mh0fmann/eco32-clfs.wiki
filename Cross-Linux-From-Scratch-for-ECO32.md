@@ -1,7 +1,7 @@
 # Preparations
 Before you start building your custom linux distribution for the ECO32 you need do download and build a various number of packages and tools so make sure you follow this guide step by step and don't skip any!
 
-### 1. Create the folder structure and initial shell variables
+### 1. Create the folder structure and initial shell variable
 
 Create a folder somewhere on your drive where you have enough space to gather and build everything:
 ```
@@ -17,7 +17,7 @@ From now on ${CLFS} points to the created directory.
 
 Now it is time to create the basic folder structure for everything we needed during the build process:
 ```
-mkdir -p ${CLFS}/{eco32,tools,packages}
+mkdir -p ${CLFS}/{eco32,cross-tools,tools,packages,build}
 ```
 
 ### 2. Build the ECO32 Project
@@ -56,3 +56,72 @@ The Kernel, GCC, Binutils and musl-libc are not included here because we will ob
 The ports of these packages are not present in any upstream version. Using the source from git will give use the opportunity to build the latest ports and prevents complex patching of existing sources.
 
 **NOTE:** Make sure to download the correct versions because these are confirmed to work. If you chose any other versions than the ones above it is at your own risk that something may not work!
+
+# Build the cross toolchain
+
+### 1 Extract and install the Linux headers
+
+Create a folder name 01-linux-headers under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/01-linux-headers
+cd ${CLFS}/build/01-linux-headers
+```
+
+Clone the ECO32 Linux port from github:
+```
+git clone https://github.com/mh0fmann/eco32-linux ./
+```
+
+Now we can check and extract/install the linux headers:
+```
+make ARCH=eco32 headers_check
+make ARCH=eco32 INSTALL_HDR_PATH=${CLFS}/tools headers_install
+```
+
+### 2 Build and install GMP
+Create a folder name 02-gmp under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/02-gmp
+cd ${CLFS}/build/02-gmp
+```
+
+Extract the downloaded package and enter it:
+```
+tar -xf ${CLFS}/packages/gmp-6.1.2.tar.bz2
+cd gmp-6.1.2
+```
+
+Configure the package to meet the required configuration:
+```
+./configure --prefix=${CLFS}/cross-tools --enable-cxx --disable-static
+```
+
+Now build and install GMP:
+```
+make
+make install
+```
+
+### 3 Build and install MPFR
+Create a folder name 03-mpfr under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/03-mpfr
+cd ${CLFS}/build/03-mpfr
+```
+
+Extract the downloaded package and enter it:
+```
+tar -xf ${CLFS}/packages/mpfr-3.1.3.tar.bz2
+cd mpfr-3.1.3
+```
+
+Configure the package to meet the required configuration:
+```
+./configure --prefix=${CLFS}/cross-tools --disable-static --with-gmp=${CLFS}/cross-tools LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+```
+
+Now build and install MPFR:
+```
+make
+make install
+```
