@@ -149,3 +149,91 @@ Now build and install MPC:
 make
 make install
 ```
+
+### 5 Build and install ISL
+Create a folder name 05-isl under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/05-isl
+cd ${CLFS}/build/05-isl
+```
+
+Extract the downloaded package and enter it:
+```
+tar -xf ${CLFS}/packages/isl-0.15.tar.gz
+cd isl-0.15
+```
+
+Configure the package to meet the required configuration:
+```
+./configure --prefix=${CLFS}/cross-tools --disable-static --with-gmp-prefix=${CLFS}/cross-tools LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+```
+
+Now build and install ISL:
+```
+make
+make install
+```
+
+### 6 Build and install Binutils
+
+Create a folder name 06-binutils under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/06-binutils
+cd ${CLFS}/build/06-binutils
+```
+
+Clone the ECO32 Binutils port from github:
+```
+git clone https://github.com/mh0fmann/eco32-binutils
+```
+
+**NOTE:** Do not clone the project directly into the created folder because Binutils recommends building Binutils outside of the source directory.
+
+Configure Binutils to meet the required configuration:
+```
+eco32-binutils/configure --prefix=${CLFS}/cross-tools --target=eco32 --with-sysroot=${CLFS} --with-lib-path=${CLFS}/tools/lib --disable-nls --disable-static --disable-multilib --enable-gold=yes --enable-plugins --enable-threads --disable-werror AR=ar AS=as
+```
+
+Build and install Binutils
+```
+make
+make install
+```
+
+### 7 Build and install GCC stage 1
+
+Create a folder name 07-gcc-1 under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/07-gcc-1
+cd ${CLFS}/build/07-gcc-1
+```
+
+Clone the ECO32 GCC port from github:
+```
+git clone https://github.com/mh0fmann/eco32-gcc
+```
+
+**NOTE:** Do not clone the project directly into the created folder because GCC recommends building GCC outside of the source directory.
+
+First we need to make some changes on the GCC sources to make the build process work:
+```
+export SSPF=eco32-gcc/gcc/config/linux.h
+echo -en '\n' >>${SSPF}
+echo -en '#undef STANDARD_STARTFILE_PREFIX_1\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/tools/lib/"\n' >>${SSPF}
+echo -en '\n' >>${SSPF}
+echo -en '#undef STANDARD_STARTFILE_PREFIX_2\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
+touch ${CLFS}/tools/include/limits.h
+```
+
+Configure GCC to meet the required configuration for stage 1:
+```
+eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32 --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/tools --with-native-system-header-dir=/tools/include --disable-shared --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-mpc=${CLFS}/cross-tools --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+```
+
+Build and install GCC stage 1
+```
+make all-gcc all-target-libgcc
+make install-gcc install-target-libgcc
+```
