@@ -261,8 +261,13 @@ Configure musl-libc to meet the required configuration:
 ./configure CROSS_COMPILE=${CLFS}/cross-tools/bin/eco32-unknown-linux-gnu- --prefix=${CLFS}/tools --target=eco32 --disable-shared
 ```
 
-Build and install musl-libc
+Build and install musl-libc:
 ```
 make
 make install
+```
+
+Create debug version libc since GCC stage 2 needs it:
+```
+ln -s ${CLFS}/tools/lib/libc.a ${CLFS}/tools/lib/libg.a
 ```
