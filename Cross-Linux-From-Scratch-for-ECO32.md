@@ -308,3 +308,5 @@ Build and install GCC stage 2:
 make AS_FOR_TARGET="eco32-unknown-linux-gnu-as" LD_FOR_TARGET="eco32-unknown-linux-gnu-ld"
 make install
 ```
+
+# Build the Linux Kernel
