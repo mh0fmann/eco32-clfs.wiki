@@ -125,3 +125,27 @@ Now build and install MPFR:
 make
 make install
 ```
+
+### 4 Build and install MPC
+Create a folder name 04-mpc under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/04-mpc
+cd ${CLFS}/build/04-mpc
+```
+
+Extract the downloaded package and enter it:
+```
+tar -xf ${CLFS}/packages/mpc-1.0.3.tar.gz
+cd mpc-1.0.3
+```
+
+Configure the package to meet the required configuration:
+```
+./configure --prefix=${CLFS}/cross-tools --disable-static --with-gmp=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+```
+
+Now build and install MPC:
+```
+make
+make install
+```
