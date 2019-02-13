@@ -61,7 +61,7 @@ The ports of these packages are not present in any upstream version. Using the s
 
 ### 1 Extract and install the Linux headers
 
-Create a folder name 01-linux-headers under ${CLFS}/build and enter it:
+Create a folder named 01-linux-headers under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/01-linux-headers
 cd ${CLFS}/build/01-linux-headers
@@ -79,7 +79,7 @@ make ARCH=eco32 INSTALL_HDR_PATH=${CLFS}/tools headers_install
 ```
 
 ### 2 Build and install GMP
-Create a folder name 02-gmp under ${CLFS}/build and enter it:
+Create a folder named 02-gmp under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/02-gmp
 cd ${CLFS}/build/02-gmp
@@ -103,7 +103,7 @@ make install
 ```
 
 ### 3 Build and install MPFR
-Create a folder name 03-mpfr under ${CLFS}/build and enter it:
+Create a folder named 03-mpfr under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/03-mpfr
 cd ${CLFS}/build/03-mpfr
@@ -127,7 +127,7 @@ make install
 ```
 
 ### 4 Build and install MPC
-Create a folder name 04-mpc under ${CLFS}/build and enter it:
+Create a folder named 04-mpc under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/04-mpc
 cd ${CLFS}/build/04-mpc
@@ -151,7 +151,7 @@ make install
 ```
 
 ### 5 Build and install ISL
-Create a folder name 05-isl under ${CLFS}/build and enter it:
+Create a folder named 05-isl under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/05-isl
 cd ${CLFS}/build/05-isl
@@ -176,7 +176,7 @@ make install
 
 ### 6 Build and install Binutils
 
-Create a folder name 06-binutils under ${CLFS}/build and enter it:
+Create a folder named 06-binutils under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/06-binutils
 cd ${CLFS}/build/06-binutils
@@ -202,7 +202,7 @@ make install
 
 ### 7 Build and install GCC stage 1
 
-Create a folder name 07-gcc-1 under ${CLFS}/build and enter it:
+Create a folder named 07-gcc-1 under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/07-gcc-1
 cd ${CLFS}/build/07-gcc-1
@@ -245,7 +245,7 @@ rm -f ${CLFS}/tools/include/limits.h
 
 ### 8 Build and install musl-libc
 
-Create a folder name 08-musl under ${CLFS}/build and enter it:
+Create a folder named 08-musl under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/08-musl
 cd ${CLFS}/build/08-musl
@@ -274,7 +274,7 @@ ln -s ${CLFS}/tools/lib/libc.a ${CLFS}/tools/lib/libg.a
 
 ### 9 Build and install GCC stage 2
 
-Create a folder name 09-gcc-2 under ${CLFS}/build and enter it:
+Create a folder named 09-gcc-2 under ${CLFS}/build and enter it:
 ```
 mkdir -p ${CLFS}/build/09-gcc-2
 cd ${CLFS}/build/09-gcc-2
