@@ -252,7 +252,3 @@ Build and install GCC stage 2:
 make AS_FOR_TARGET="eco32-unknown-linux-gnu-as" LD_FOR_TARGET="eco32-unknown-linux-gnu-ld"
 make install
 ```
-
-# Build the Barebox Bootloader
-
-In this step we will build the Barebox as the bootloader that will be used to boot the kernel.
