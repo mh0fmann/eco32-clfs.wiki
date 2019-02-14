@@ -17,7 +17,7 @@ From now on ${CLFS} points to the created directory.
 
 Now it is time to create the basic folder structure for everything we needed during the build process:
 ```
-mkdir -p ${CLFS}/{eco32,cross-tools,tools,packages,build}
+mkdir -p ${CLFS}/{eco32,cross-tools,sysroot,packages,build}
 ```
 
 ### 2. Build the ECO32 Project
@@ -80,7 +80,7 @@ git clone https://github.com/mh0fmann/eco32-linux ./
 Now we can check and extract/install the linux headers:
 ```
 make ARCH=eco32 headers_check
-make ARCH=eco32 INSTALL_HDR_PATH=${CLFS}/tools headers_install
+make ARCH=eco32 INSTALL_HDR_PATH=${CLFS}/sysroot/usr/include headers_install
 ```
 
 ### 2 Build and install GMP
@@ -196,7 +196,7 @@ git clone https://github.com/mh0fmann/eco32-binutils
 
 Configure Binutils to meet the required configuration:
 ```
-eco32-binutils/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-lib-path=${CLFS}/tools/lib --disable-nls --disable-static --disable-multilib --enable-gold=yes --enable-plugins --enable-threads --disable-werror AR=ar AS=as
+eco32-binutils/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-lib-path=${CLFS}/sysroot/lib --disable-nls --disable-static --disable-multilib --enable-gold=yes --enable-plugins --enable-threads --disable-werror AR=ar AS=as
 ```
 
 Build and install Binutils
@@ -225,16 +225,16 @@ First we need to make some changes on the GCC sources to make the build process 
 export SSPF=eco32-gcc/gcc/config/linux.h
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_1\n' >>${SSPF}
-echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/tools/lib/"\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/lib/"\n' >>${SSPF}
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_2\n' >>${SSPF}
 echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
-touch ${CLFS}/tools/include/limits.h
+touch ${CLFS}/sysroot/usr/include/limits.h
 ```
 
 Configure GCC to meet the required configuration for stage 1:
 ```
-eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/tools --with-native-system-header-dir=/tools/include --disable-shared --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-mpc=${CLFS}/cross-tools --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/sysroot --with-native-system-header-dir=/usr/include --disable-shared --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-mpc=${CLFS}/cross-tools --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
 ```
 
 Build and install GCC stage 1
@@ -245,7 +245,7 @@ make install-gcc install-target-libgcc
 
 Delete the dummy limits.h
 ```
-rm -f ${CLFS}/tools/include/limits.h
+rm -f ${CLFS}/sysroot/usr/include/limits.h
 ```
 
 ### 8 Build and install musl-libc
@@ -263,7 +263,7 @@ git clone https://github.com/mh0fmann/eco32-musl.git ./
 
 Configure musl-libc to meet the required configuration:
 ```
-./configure CROSS_COMPILE=${CLFS}/cross-tools/bin/eco32-unknown-linux-gnu- --prefix=${CLFS}/tools --target=eco32 --disable-shared
+./configure CROSS_COMPILE=${CLFS}/cross-tools/bin/eco32-unknown-linux-gnu- --prefix=${CLFS}/sysroot --target=eco32 --disable-shared
 ```
 
 Build and install musl-libc:
@@ -274,7 +274,7 @@ make install
 
 Create debug version libc since GCC stage 2 needs it:
 ```
-ln -s ${CLFS}/tools/lib/libc.a ${CLFS}/tools/lib/libg.a
+ln -s ${CLFS}/sysroot/lib/libc.a ${CLFS}/sysroot/lib/libg.a
 ```
 
 ### 9 Build and install GCC stage 2
@@ -297,7 +297,7 @@ First we need to make some changes on the GCC sources to make the build process 
 export SSPF=eco32-gcc/gcc/config/linux.h
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_1\n' >>${SSPF}
-echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/tools/lib/"\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/lib/"\n' >>${SSPF}
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_2\n' >>${SSPF}
 echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
@@ -305,7 +305,7 @@ echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
 
 Configure GCC stage 2 to meet the required configuration:
 ```
-eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/tools --with-native-system-header-dir=/tools/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-local-prefix=${CLFS}/sysroot --with-native-system-header-dir=/usr/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
 ```
 
 Build and install GCC stage 2:
