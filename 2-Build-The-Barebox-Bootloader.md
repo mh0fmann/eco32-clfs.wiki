@@ -1,1 +1,16 @@
-tbc
+Create a folder named 10-barebox under ${CLFS}/build and enter it:
+```
+mkdir -p ${CLFS}/build/10-barebox
+cd ${CLFS}/build/10-barebox
+```
+
+The default configuration is sufficient enough for this guide so we don't need to do any changes and can generate it directly:
+```
+make ARCH=eco32 defconfig
+```
+
+Since Barebox can not be used as an alternative stage 2 bootloader together with the ECO32 disk tools we will create a version of Barebox that can be loaded from a dedicated partition.
+To do so we build Barebox bundled together with a partition boot block:
+```
+make ARCH=eco32 CROSS_COMPILE=${CLFS}/cross-tools/bin/eco32-unknown-linux-gnu- barebox.pbootblk
+```
