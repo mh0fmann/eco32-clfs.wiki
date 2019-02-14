@@ -1,4 +1,4 @@
-In this step we will build the Barebox bootloader which will be used to load the Linux kernel from disk to memory and start the boot process.
+In this step we will build the Barebox Bootloader which will be used to load the Linux kernel from disk to memory and start the boot process.
 
 ### 1 Build the Barebox Bootloader
 
