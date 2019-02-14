@@ -234,7 +234,7 @@ touch ${CLFS}/sysroot/usr/include/limits.h
 
 Configure GCC to meet the required configuration for stage 1:
 ```
-eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/sysroot --with-native-system-header-dir=/usr/include --disable-shared --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-mpc=${CLFS}/cross-tools --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/sysroot/usr/local --with-native-system-header-dir=/usr/include --disable-shared --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-mpc=${CLFS}/cross-tools --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
 ```
 
 Build and install GCC stage 1
@@ -305,7 +305,7 @@ echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
 
 Configure GCC stage 2 to meet the required configuration:
 ```
-eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-local-prefix=${CLFS}/sysroot --with-native-system-header-dir=/usr/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-local-prefix=${CLFS}/sysroot/usr/local --with-native-system-header-dir=/usr/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
 ```
 
 Build and install GCC stage 2:
