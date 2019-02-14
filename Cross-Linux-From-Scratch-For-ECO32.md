@@ -5,3 +5,4 @@ This guide is divided in 5 parts which are:
 * [0 Preparations](https://github.com/mh0fmann/eco32-clfs/wiki/0-Preparations)
 * [1 Build The Cross Toolchain](https://github.com/mh0fmann/eco32-clfs/wiki/1-Build-The-Cross-Toolchain)
 * [2 Build The Barebox Bootloader](https://github.com/mh0fmann/eco32-clfs/wiki/2-Build-The-Barebox-Bootloader)
+* [3 Build The Target Tools](https://github.com/mh0fmann/eco32-clfs/wiki/3-Build-The-Target-Tools)
