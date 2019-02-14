@@ -1,0 +1,1 @@
+In this step we will build all the target tools that will be present on the Linux system.
