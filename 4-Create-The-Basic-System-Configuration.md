@@ -1,7 +1,7 @@
 In this step we will create a basic system configuration that the kernel expects to be present.
 It will provide a very basic system that can be enhanced later on.
 
-### 1 Create remaining basic folder structure
+### 1 Create the remaining basic folder structure
 
 First we create the remaining basic folder structure we know form unix like systems:
 ```
