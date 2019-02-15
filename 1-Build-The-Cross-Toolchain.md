@@ -19,7 +19,7 @@ git clone https://github.com/mh0fmann/eco32-linux ./
 Now we can check and extract/install the linux headers:
 ```
 make ARCH=eco32 headers_check
-make ARCH=eco32 INSTALL_HDR_PATH=${CLFS}/sysroot/usr/include headers_install
+make ARCH=eco32 INSTALL_HDR_PATH=${CLFS}/sysroot/usr headers_install
 ```
 
 ### 2 Build and install GMP
