@@ -25,6 +25,6 @@ mkfs.ext4 -L "Linux" ${CLFS}/linux.img
 Mount it and copy all the files to it:
 ```
 sudo mount ${CLFS}/linux.img /mnt
-sudo cp -r ${CLFS}/sysroot /mnt
+sudo cp -r ${CLFS}/sysroot/* /mnt
 sudo umount /mnt
 ```
