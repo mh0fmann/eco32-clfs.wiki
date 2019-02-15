@@ -103,3 +103,11 @@ export HISTSIZE=1000
 export HISTFILESIZE=1000
 EOF
 ```
+
+### 6 Create syslog config
+```
+cat > ${CLFS}/sysroot/etc/syslog.conf << "EOF"
+# log everything to /var/log/messages
+*.*		/var/log/messages
+EOF
+```
