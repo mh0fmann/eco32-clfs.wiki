@@ -164,7 +164,7 @@ First we need to make some changes on the GCC sources to make the build process 
 export SSPF=eco32-gcc/gcc/config/linux.h
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_1\n' >>${SSPF}
-echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/lib/"\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/usr/lib/"\n' >>${SSPF}
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_2\n' >>${SSPF}
 echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
@@ -236,7 +236,7 @@ First we need to make some changes on the GCC sources to make the build process 
 export SSPF=eco32-gcc/gcc/config/linux.h
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_1\n' >>${SSPF}
-echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/lib/"\n' >>${SSPF}
+echo -en '#define STANDARD_STARTFILE_PREFIX_1 "/usr/lib/"\n' >>${SSPF}
 echo -en '\n' >>${SSPF}
 echo -en '#undef STANDARD_STARTFILE_PREFIX_2\n' >>${SSPF}
 echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
