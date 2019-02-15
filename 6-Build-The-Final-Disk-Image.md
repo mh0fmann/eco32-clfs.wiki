@@ -13,3 +13,18 @@ Create the partitions on the disk image:
 ```
 ${CLFS}/eco32/build/bin/mkpart ${CLFS}/disk.img ${CLFS}/disk.part
 ```
+
+### 3 Create the Linux root parition and copy the files to it
+
+Create the root partition image and format it
+```
+dd if=/dev/zero of=${CLFS}/linux.img bs=512 count=92400
+mkfs.ext4 -L "Linux" ${CLFS}/linux.img
+```
+
+Mount it and copy all the files to it:
+```
+sudo mount ${CLFS}/linux.img /mnt
+sudo cp -r ${CLFS}/sysroot /mnt
+sudo umount /mnt
+```
