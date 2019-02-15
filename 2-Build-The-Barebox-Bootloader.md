@@ -23,3 +23,12 @@ To do so we build Barebox bundled together with a partition boot record:
 ```
 make ARCH=eco32 CROSS_COMPILE=${CLFS}/toolchain/bin/eco32-unknown-linux-gnu- barebox.pbootblk
 ```
+
+### 2 Copy the mkimage tool to the toolchain
+
+The kernel needs the mkimage tool in order to build U-Boot or Barebox compatible kernel image
+
+Copy the mkimage to the toolchain directory:
+```
+cp scripts/mkimage ${CLFS}/toolchain/bin/eco32-unknown-linux-gnu-mkimage
+```
