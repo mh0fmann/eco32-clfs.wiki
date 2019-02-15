@@ -55,7 +55,8 @@ EOF
 ```
 
 ### 4 Create the init script for Busybox init
-```cat > ${CLFS}/targetfs/etc/inittab << "EOF"
+```
+cat > ${CLFS}/sysroot/etc/inittab << "EOF"
 # mount various file systems
 ::sysinit:mount -t devtmpfs none /dev
 ::sysinit:mount -t proc none /proc
