@@ -5,7 +5,7 @@ In this step we will create the final disk image that can be used to boot the sy
 ${CLFS}/eco32/build/bin/mkdisk ${CLFS}/disk.img 50M
 ```
 
-### 2 partition the disk image
+### 2 Partition the disk image
 
 Copy the disk.part partition configuration file provided in this repository to the clfs directory and navigate to it.
 
