@@ -53,3 +53,36 @@ cat > ${CLFS}/sysroot/etc/shells << "EOF"
 /bin/ash
 EOF
 ```
+
+### 4 Create the init script for Busybox init
+```cat > ${CLFS}/targetfs/etc/inittab << "EOF"
+# mount various file systems
+::sysinit:mount -t devtmpfs none /dev
+::sysinit:mount -t proc none /proc
+::sysinit:mount -t sysfs none /sys
+::sysinit:mount -o remount,rw /
+
+# start system logging
+::sysinit:syslogd
+::sysinit:klogd
+
+# set hostname file
+::sysinit:/bin/hostname -F /etc/HOSTNAME
+
+# Boot-time system configuration/initialization script.
+::sysinit:/etc/init.d/rcS
+
+# Start an "askfirst" shell on the first terminal
+ttyS0::askfirst:-/sbin/getty -L ttyS0 38400 eco32uart
+
+# Start an "askfirst" shell on the first virtual terminal
+tty0::askfirst:-/sbin/getty 38400 tty0
+
+# Stuff to do when restarting the init process
+null::restart:/sbin/init
+
+# Stuff to do when power off the machine
+::shutdown:/bin/umount -a -r
+::shutdown:/sbin/swapoff -a
+EOF
+```
