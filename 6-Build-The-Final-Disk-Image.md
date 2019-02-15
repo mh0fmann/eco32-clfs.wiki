@@ -28,3 +28,15 @@ sudo mount ${CLFS}/linux.img /mnt
 sudo cp -r ${CLFS}/sysroot/* /mnt
 sudo umount /mnt
 ```
+
+### 4 Write the partitions to the disk image
+
+Write the Barebox bootloader to partition 0
+```
+${CLFS}/eco32/build/bin/wrpart ${CLFS}/disk.img 0 ${CLFS}/build/10-barebox/barebox.pbootblk
+```
+
+Write the linux root partition to partition 1
+```
+${CLFS}/eco32/build/bin/wrpart ${CLFS}/disk.img 1 ${CLFS}/linux.img
+```
