@@ -47,7 +47,8 @@ EOF
 ```
 
 Create shells file:
-```cat > ${CLFS}/sysroot/etc/shells << "EOF"
+```
+cat > ${CLFS}/sysroot/etc/shells << "EOF"
 /bin/sh
 /bin/ash
 EOF
