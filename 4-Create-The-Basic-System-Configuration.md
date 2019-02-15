@@ -5,7 +5,7 @@ It will provide a very basic system that can be enhanced later on.
 
 First we create the remaining basic folder structure we know form unix like systems:
 ```
-mkdir -p ${CLFS}/sysroot/{dev,mnt,etc,proc,root,sys,var/{run/,log/,}
+mkdir -p ${CLFS}/sysroot/{dev,mnt,etc,proc,root,sys,var/{run/,log/,}}
 ```
 
 We will add a second non-root user called eco so we need a home directory for it as well:
