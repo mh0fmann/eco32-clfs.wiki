@@ -70,9 +70,6 @@ cat > ${CLFS}/sysroot/etc/inittab << "EOF"
 # set hostname file
 ::sysinit:/bin/hostname -F /etc/HOSTNAME
 
-# Boot-time system configuration/initialization script.
-::sysinit:/etc/init.d/rcS
-
 # Start an "askfirst" shell on the first terminal
 ttyS0::askfirst:-/sbin/getty -L ttyS0 38400 eco32uart
 
@@ -86,4 +83,23 @@ null::restart:/sbin/init
 ::shutdown:/bin/umount -a -r
 ::shutdown:/sbin/swapoff -a
 EOF
+```
+
+### 5 Create profile and environment script
+```
+cat > ${CLFS}/sysroot/etc/profile << "EOF"
+# Set the initial path
+export PATH=/bin:/usr/bin
+if [ `id -u` -eq 0 ] ; then
+        PATH=/bin:/sbin:/usr/bin:/usr/sbin
+        unset HISTFILE
+fi
+
+# Setup some environment variables.
+export USER=`id -un`
+export LOGNAME=$USER
+export HOSTNAME=`/bin/hostname`
+export HISTSIZE=1000
+export HISTFILESIZE=1000
+# End /etc/profile
 ```
