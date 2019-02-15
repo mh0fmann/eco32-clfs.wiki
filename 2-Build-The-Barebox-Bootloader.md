@@ -8,6 +8,11 @@ mkdir -p ${CLFS}/build/10-barebox
 cd ${CLFS}/build/10-barebox
 ```
 
+Clone the project from github:
+```
+git clone https:github.com/mh0fmann/eco32-barebox ./
+```
+
 The default configuration is sufficient enough for this guide so we don't need to do any changes and can generate it directly:
 ```
 make ARCH=eco32 defconfig
