@@ -39,14 +39,14 @@ eco::1000:
 EOF
 ```
 
-Create the hostname:
+Create the hostname file:
 ```
 cat > ${CLFS}/sysroot/etc/HOSTNAME << "EOF"
 eco32linux
 EOF
 ```
 
-Create shells file:
+Create the shells file:
 ```
 cat > ${CLFS}/sysroot/etc/shells << "EOF"
 /bin/sh
