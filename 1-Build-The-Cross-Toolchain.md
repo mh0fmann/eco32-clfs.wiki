@@ -37,7 +37,7 @@ cd gmp-6.1.2
 
 Configure the package to meet the required configuration:
 ```
-./configure --prefix=${CLFS}/cross-tools --enable-cxx --disable-static
+./configure --prefix=${CLFS}/toolchain --enable-cxx --disable-static
 ```
 
 Now build and install GMP:
@@ -61,7 +61,7 @@ cd mpfr-3.1.3
 
 Configure the package to meet the required configuration:
 ```
-./configure --prefix=${CLFS}/cross-tools --disable-static --with-gmp=${CLFS}/cross-tools LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+./configure --prefix=${CLFS}/toolchain --disable-static --with-gmp=${CLFS}/toolchain LDFLAGS="-Wl,-rpath,${CLFS}/toolchain/lib"
 ```
 
 Now build and install MPFR:
@@ -85,7 +85,7 @@ cd mpc-1.0.3
 
 Configure the package to meet the required configuration:
 ```
-./configure --prefix=${CLFS}/cross-tools --disable-static --with-gmp=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+./configure --prefix=${CLFS}/toolchain --disable-static --with-gmp=${CLFS}/toolchain --with-mpfr=${CLFS}/toolchain LDFLAGS="-Wl,-rpath,${CLFS}/toolchain/lib"
 ```
 
 Now build and install MPC:
@@ -109,7 +109,7 @@ cd isl-0.15
 
 Configure the package to meet the required configuration:
 ```
-./configure --prefix=${CLFS}/cross-tools --disable-static --with-gmp-prefix=${CLFS}/cross-tools LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+./configure --prefix=${CLFS}/toolchain --disable-static --with-gmp-prefix=${CLFS}/toolchain LDFLAGS="-Wl,-rpath,${CLFS}/toolchain/lib"
 ```
 
 Now build and install ISL:
@@ -135,7 +135,7 @@ git clone https://github.com/mh0fmann/eco32-binutils
 
 Configure Binutils to meet the required configuration:
 ```
-eco32-binutils/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-lib-path=${CLFS}/sysroot/lib --disable-nls --disable-static --disable-multilib --enable-gold=yes --enable-plugins --enable-threads --disable-werror AR=ar AS=as
+eco32-binutils/configure --prefix=${CLFS}/toolchain --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-lib-path=${CLFS}/sysroot/lib --disable-nls --disable-static --disable-multilib --enable-gold=yes --enable-plugins --enable-threads --disable-werror AR=ar AS=as
 ```
 
 Build and install Binutils
@@ -173,7 +173,7 @@ touch ${CLFS}/sysroot/usr/include/limits.h
 
 Configure GCC to meet the required configuration for stage 1:
 ```
-eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/sysroot/usr/local --with-native-system-header-dir=/usr/include --disable-shared --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-mpc=${CLFS}/cross-tools --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+eco32-gcc/configure --prefix=${CLFS}/toolchain --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS} --with-local-prefix=${CLFS}/sysroot/usr/local --with-native-system-header-dir=/usr/include --disable-shared --with-mpfr=${CLFS}/toolchain --with-gmp=${CLFS}/toolchain --with-isl=${CLFS}/toolchain --with-mpc=${CLFS}/toolchain --without-headers --with-newlib --disable-decimal-float --disable-libgomp --disable-libssp --disable-libatomic --disable-libitm --disable-libsanitizer --disable-libquadmath --disable-libvtv --disable-libcilkrts --disable-libstdc++-v3 --disable-threads --disable-multilib --with-system-zlib --enable-languages=c --with-glibc-version=2.22 AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/toolchain/lib"
 ```
 
 Build and install GCC stage 1
@@ -202,7 +202,7 @@ git clone https://github.com/mh0fmann/eco32-musl.git ./
 
 Configure musl-libc to meet the required configuration:
 ```
-./configure CROSS_COMPILE=${CLFS}/cross-tools/bin/eco32-unknown-linux-gnu- --prefix=${CLFS}/sysroot --target=eco32 --disable-shared
+./configure CROSS_COMPILE=${CLFS}/toolchain/bin/eco32-unknown-linux-gnu- --prefix=${CLFS}/sysroot --target=eco32 --disable-shared
 ```
 
 Build and install musl-libc:
@@ -244,7 +244,7 @@ echo -en '#define STANDARD_STARTFILE_PREFIX_2 ""\n' >>${SSPF}
 
 Configure GCC stage 2 to meet the required configuration:
 ```
-eco32-gcc/configure --prefix=${CLFS}/cross-tools --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-local-prefix=${CLFS}/sysroot/usr/local --with-native-system-header-dir=/usr/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/cross-tools --with-mpfr=${CLFS}/cross-tools --with-gmp=${CLFS}/cross-tools --with-isl=${CLFS}/cross-tools --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/cross-tools/lib"
+eco32-gcc/configure --prefix=${CLFS}/toolchain --target=eco32-unknown-linux-gnu --with-sysroot=${CLFS}/sysroot --with-local-prefix=${CLFS}/sysroot/usr/local --with-native-system-header-dir=/usr/include --disable-nls --disable-shared --enable-languages=c --disable-multilib --with-mpc=${CLFS}/toolchain --with-mpfr=${CLFS}/toolchain --with-gmp=${CLFS}/toolchain --with-isl=${CLFS}/toolchain --with-system-zlib AR=ar LDFLAGS="-Wl,-rpath,${CLFS}/toolchain/lib"
 ```
 
 Build and install GCC stage 2:
